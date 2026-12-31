@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Nedtælling til Ukendt Kunstner på Refshaleøen i København den 21. august 2027 kl. 17:00.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="da_DK">
+  <meta property="og:title" content="Ukendt Kunstner · Refshaleøen 2027">
+  <meta property="og:description" content="Nedtælling til 21. august 2027 kl. 17:00.">
+  <meta property="og:image" content="ukendt-kunstner-background.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Ukendt Kunstner – Nedtælling til Refshaleøen 2027</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #101010;
+      color: #fff;
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+      overflow-x: hidden;
+      background-color: #101010;
+      background-image:
+        linear-gradient(rgba(0,0,0,.42), rgba(0,0,0,.60)),
+        url("ukendt-kunstner-background.webp");
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-attachment: fixed;
+    }
+    main {
+      width: min(100%, 1050px);
+      text-align: center;
+      text-shadow: 0 2px 18px rgba(0,0,0,.75);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(42px, 8.5vw, 104px);
+      line-height: .96;
+      letter-spacing: -.065em;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .location {
+      margin: 18px 0 0;
+      font-size: clamp(12px, 1.7vw, 16px);
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(10px, 3vw, 34px);
+      width: min(100%, 760px);
+      margin: clamp(52px, 10vh, 92px) auto 0;
+    }
+    .unit { min-width: 0; }
+    .number {
+      display: block;
+      font-size: clamp(38px, 7.5vw, 76px);
+      font-weight: 750;
+      line-height: 1;
+      letter-spacing: -.055em;
+      font-variant-numeric: tabular-nums;
+    }
+    .label {
+      display: block;
+      margin-top: 12px;
+      font-size: clamp(9px, 1.1vw, 12px);
+      font-weight: 700;
+      letter-spacing: .19em;
+    }
+    .date {
+      margin: 42px 0 0;
+      font-size: clamp(12px, 1.6vw, 15px);
+      font-weight: 650;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .finished {
+      margin: 52px 0 0;
+      font-size: clamp(25px, 5vw, 52px);
+      font-weight: 800;
+      letter-spacing: -.035em;
+    }
+    [hidden] { display: none !important; }
+    @media (max-width: 540px) {
+      body {
+        background-attachment: scroll;
+        background-position: 55% center;
+        padding: 28px 16px;
+      }
+      .countdown { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 30px; margin-top: 48px; }
+      .date { line-height: 1.7; margin-top: 34px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Ukendt Kunstner</h1>
+    <p class="location">Refshaleøen · København</p>
+
+    <section class="countdown" id="countdown" aria-label="Nedtælling til koncerten">
+      <div class="unit"><span class="number" id="days">---</span><span class="label">DAGE</span></div>
+      <div class="unit"><span class="number" id="hours">--</span><span class="label">TIMER</span></div>
+      <div class="unit"><span class="number" id="minutes">--</span><span class="label">MINUTTER</span></div>
+      <div class="unit"><span class="number" id="seconds">--</span><span class="label">SEKUNDER</span></div>
+    </section>
+
+    <p class="date">21. august 2027 · 17:00</p>
+    <p id="finished" class="finished" hidden>Koncerten er begyndt</p>
+  </main>
+
+  <script>
+    // Kl. 17:00 dansk sommertid den 21. august 2027.
+    const concertDate = new Date("2027-08-21T17:00:00+02:00");
+    const pad = value => String(value).padStart(2, "0");
+
+    function updateCountdown() {
+      const diff = concertDate.getTime() - Date.now();
+      if (diff <= 0) {
+        document.getElementById("countdown").hidden = true;
+        document.getElementById("finished").hidden = false;
+        return;
+      }
+      const totalSeconds = Math.floor(diff / 1000);
+      document.getElementById("days").textContent = Math.floor(totalSeconds / 86400);
+      document.getElementById("hours").textContent = pad(Math.floor(totalSeconds / 3600) % 24);
+      document.getElementById("minutes").textContent = pad(Math.floor(totalSeconds / 60) % 60);
+      document.getElementById("seconds").textContent = pad(totalSeconds % 60);
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
